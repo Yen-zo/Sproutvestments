@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sproutvestments</title>
+    <link rel="icon" type="image/svg+xml" href="sprout.svg">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="index.html">
+            <img src="sprout.svg" alt="" width="38" height="38">
+            <span>Sproutvestments</span>
+        </a>
+        <span class="beta-label">Beta · Demo</span>
+    </header>
+
+    <main>
+        <section class="intro">
+            <p class="eyebrow">YOUR OVERVIEW</p>
+            <h1>Welcome to Sproutvestments.</h1>
+            <p>A little today, a little more tomorrow.</p>
+        </section>
+
+        <section class="card balance-card" aria-labelledby="balance-heading">
+            <h2 id="balance-heading">Demo balance</h2>
+            <p id="balance" class="balance" aria-live="polite">$0.00</p>
+            <p class="description">Simulated funds. No real money is moved.</p>
+            <div class="actions">
+                <button id="deposit-button" type="button" disabled>Deposit $1</button>
+                <button id="withdraw-button" class="secondary" type="button" disabled>Withdraw $1</button>
+            </div>
+            <p id="status" class="status" role="status">Set up your demo card to get started.</p>
+        </section>
+
+        <section class="card" aria-labelledby="card-heading">
+            <h2 id="card-heading">Payment method</h2>
+            <p id="card-status" class="description">No demo card added.</p>
+            <button id="setup-button" class="secondary" type="button">Set up demo card</button>
+        </section>
+    </main>
+
+    <dialog id="card-dialog" aria-labelledby="dialog-heading">
+        <div class="dialog-content">
+            <p class="eyebrow">TEST MODE</p>
+            <h2 id="dialog-heading">Set up your card</h2>
+            <p class="description">This beta uses a fictional card. Do not enter real banking or card details.</p>
+            <form id="card-form">
+                <label for="card-name">Cardholder name</label>
+                <input id="card-name" type="text" value="Demo Cardholder" readonly>
+                <label for="card-number">Card number</label>
+                <input id="card-number" type="text" value="4242 4242 4242 4242" readonly>
+                <div class="card-fields">
+                    <div>
+                        <label for="card-expiry">Expiration</label>
+                        <input id="card-expiry" type="text" value="12/30" readonly>
+                    </div>
+                    <div>
+                        <label for="card-cvc">Security code</label>
+                        <input id="card-cvc" type="text" value="123" readonly>
+                    </div>
+                </div>
+                <div class="actions">
+                    <button type="submit">Use demo card</button>
+                    <button id="cancel-button" class="secondary" type="button">Not now</button>
+                </div>
+            </form>
+        </div>
+    </dialog>
+    <footer>Sproutvestments · Personal finance prototype</footer>
+</body>
+</html>
