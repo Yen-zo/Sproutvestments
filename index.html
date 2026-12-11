@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+    <!-- Added CSV transaction importing functionality -->
+    <!-- Added transaction panel -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sproutvestments</title>
@@ -8,6 +11,7 @@
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
+
 <body>
     <header class="site-header">
         <a class="brand" href="index.html">
@@ -18,28 +22,78 @@
     </header>
 
     <main>
-        <section class="intro">
-            <p class="eyebrow">YOUR OVERVIEW</p>
-            <h1>Welcome to Sproutvestments.</h1>
-            <p>A little today, a little more tomorrow.</p>
-        </section>
+        <div id="overview">
 
-        <section class="card balance-card" aria-labelledby="balance-heading">
-            <h2 id="balance-heading">Demo balance</h2>
-            <p id="balance" class="balance" aria-live="polite">$0.00</p>
-            <p class="description">Simulated funds. No real money is moved.</p>
-            <div class="actions">
-                <button id="deposit-button" type="button" disabled>Deposit $1</button>
-                <button id="withdraw-button" class="secondary" type="button" disabled>Withdraw $1</button>
+
+            <section class="intro">
+                <p class="eyebrow">YOUR OVERVIEW</p>
+                <h1>Welcome to Sproutvestments.</h1>
+                <p>A little today, a little more tomorrow.</p>
+            </section>
+
+            <section class="card balance-card" aria-labelledby="balance-heading">
+                <h2 id="balance-heading">Demo balance</h2>
+                <p id="balance" class="balance" aria-live="polite">$0.00</p>
+                <p class="description">Simulated funds. No real money is moved.</p>
+                <div class="actions">
+                    <button id="deposit-button" type="button" disabled>Deposit $1</button>
+                    <button id="withdraw-button" class="secondary" type="button" disabled>Withdraw $1</button>
+                </div>
+                <p id="status" class="status" role="status">Set up your demo card to get started.</p>
+            </section>
+
+            <section class="card" aria-labelledby="card-heading">
+                <h2 id="card-heading">Payment method</h2>
+                <p id="card-status" class="description">No demo card added.</p>
+                <button id="setup-button" class="secondary" type="button">Set up demo card</button>
+            </section>
+            <section class="card">
+                <h2>Import transactions</h2>
+                <p class="description">
+                    Import a Navy Federal CSV transaction file.
+                </p>
+
+                <input id="csv-file" type="file" accept=".csv">
+
+                <button id="import-button" type="button">
+                    Import transactions
+                </button>
+
+                <p id="import-status" class="status"></p>
+            </section>
+        </div>
+        <aside id="transaction-panel" class="card" hidden>
+            <h2>Transaction history</h2>
+
+            <p id="transaction-count" class="description"></p>
+
+            <div class="transaction-table-container">
+                <table id="transaction-table">
+                    <thead>
+                        <tr>
+                            <th>Transaction Date</th>
+                            <th>Description</th>
+                            <th>Amount</th>
+                            <th>Direction</th>
+                            <th>Category</th>
+                            <th>Type</th>
+                            <th>Type Group</th>
+                            <th>Posting Date</th>
+                            <th>Reference</th>
+                            <th>Card Ending</th>
+                            <th>Instructed Currency</th>
+                            <th>Currency Exchange Rate</th>
+                            <th>Instructed Amount</th>
+                            <th>Check Serial Number</th>
+                            <th>Rewards Total</th>
+                            <th>Rewards Type</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="transaction-body"></tbody>
+                </table>
             </div>
-            <p id="status" class="status" role="status">Set up your demo card to get started.</p>
-        </section>
-
-        <section class="card" aria-labelledby="card-heading">
-            <h2 id="card-heading">Payment method</h2>
-            <p id="card-status" class="description">No demo card added.</p>
-            <button id="setup-button" class="secondary" type="button">Set up demo card</button>
-        </section>
+        </aside>
     </main>
 
     <dialog id="card-dialog" aria-labelledby="dialog-heading">
@@ -71,4 +125,5 @@
     </dialog>
     <footer>Sproutvestments · Personal finance prototype</footer>
 </body>
+
 </html>

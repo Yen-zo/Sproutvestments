@@ -1,3 +1,5 @@
+/* Added transaction panel styles */
+
 :root {
     color-scheme: light;
     --green: #143f29;
@@ -9,7 +11,9 @@
     --border: #dce5dc;
 }
 
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
 
 body {
     margin: 0;
@@ -41,15 +45,51 @@ body {
     letter-spacing: -0.7px;
 }
 
-.beta-label { color: var(--muted); font-size: 12px; white-space: nowrap; }
+.beta-label {
+    color: var(--muted);
+    font-size: 12px;
+    white-space: nowrap;
+}
 
-main { max-width: 760px; margin: 0 auto; padding: 64px 24px 32px; }
-.intro { margin-bottom: 28px; }
-.eyebrow { font-size: 11px; font-weight: 750; letter-spacing: 1.8px; color: var(--accent); }
-h1 { margin: 8px 0; font-size: clamp(26px, 5vw, 38px); line-height: 1.2; letter-spacing: -1.4px; }
-h2 { margin: 0 0 8px; font-size: 18px; font-weight: 650; }
-p { margin: 0 0 14px; }
-.intro > p:last-child, .description { color: var(--muted); font-size: 14px; }
+main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 64px 24px 32px;
+}
+
+.intro {
+    margin-bottom: 28px;
+}
+
+.eyebrow {
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 1.8px;
+    color: var(--accent);
+}
+
+h1 {
+    margin: 8px 0;
+    font-size: clamp(26px, 5vw, 38px);
+    line-height: 1.2;
+    letter-spacing: -1.4px;
+}
+
+h2 {
+    margin: 0 0 8px;
+    font-size: 18px;
+    font-weight: 650;
+}
+
+p {
+    margin: 0 0 14px;
+}
+
+.intro>p:last-child,
+.description {
+    color: var(--muted);
+    font-size: 14px;
+}
 
 .card {
     background: var(--surface);
@@ -58,8 +98,24 @@ p { margin: 0 0 14px; }
     padding: 26px;
     margin-bottom: 16px;
 }
-.balance { font-size: 54px; line-height: 1.15; font-weight: 700; letter-spacing: -2px; color: var(--green); margin: 12px 0; font-variant-numeric: tabular-nums; }
-.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+
+.balance {
+    font-size: 54px;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -2px;
+    color: var(--green);
+    margin: 12px 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+}
+
 button {
     border: 1px solid var(--green);
     border-radius: 9px;
@@ -71,12 +127,39 @@ button {
     font-weight: 650;
     cursor: pointer;
 }
-button:hover:not(:disabled) { background: #215b3b; }
-button.secondary { background: transparent; color: var(--green); border-color: var(--border); }
-button.secondary:hover:not(:disabled) { background: #edf4ed; }
-button:disabled { opacity: 0.45; cursor: not-allowed; }
-button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-.status { margin: 16px 0 0; color: var(--muted); font-size: 13px; min-height: 20px; }
+
+button:hover:not(:disabled) {
+    background: #215b3b;
+}
+
+button.secondary {
+    background: transparent;
+    color: var(--green);
+    border-color: var(--border);
+}
+
+button.secondary:hover:not(:disabled) {
+    background: #edf4ed;
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.status {
+    margin: 16px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+    min-height: 20px;
+}
 
 #card-dialog {
     width: min(440px, calc(100% - 32px));
@@ -86,10 +169,26 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
     background: var(--surface);
     color: var(--text);
 }
-#card-dialog::backdrop { background: rgb(11 32 20 / 45%); }
-.dialog-content { padding: 28px; }
-.dialog-content h2 { font-size: 24px; }
-label { display: block; font-size: 13px; font-weight: 600; margin: 15px 0 6px; }
+
+#card-dialog::backdrop {
+    background: rgb(11 32 20 / 45%);
+}
+
+.dialog-content {
+    padding: 28px;
+}
+
+.dialog-content h2 {
+    font-size: 24px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 15px 0 6px;
+}
+
 input {
     width: 100%;
     border: 1px solid var(--border);
@@ -100,14 +199,117 @@ input {
     font: inherit;
     font-size: 14px;
 }
-.card-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-footer { text-align: center; padding: 16px 24px 32px; font-size: 12px; color: var(--muted); }
+
+.card-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+footer {
+    text-align: center;
+    padding: 16px 24px 32px;
+    font-size: 12px;
+    color: var(--muted);
+}
 
 @media (max-width: 480px) {
-    .site-header { padding: 16px; }
-    .brand { font-size: 17px; gap: 6px; }
-    .brand img { width: 30px; height: 30px; }
-    main { padding: 36px 16px 24px; }
-    .card { padding: 20px; }
-    .actions > button { flex: 1; }
+    .site-header {
+        padding: 16px;
+    }
+
+    .brand {
+        font-size: 17px;
+        gap: 6px;
+    }
+
+    .brand img {
+        width: 30px;
+        height: 30px;
+    }
+
+    main {
+        padding: 36px 16px 24px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .actions>button {
+        flex: 1;
+    }
+}
+
+/* Transaction panel */
+
+main.transactions-open {
+    max-width: 1600px;
+    display: grid;
+    grid-template-columns: 340px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+#overview {
+    min-width: 0;
+}
+
+#transaction-panel {
+    min-width: 0;
+    padding: 20px;
+}
+
+.transaction-table-container {
+    overflow: auto;
+    max-height: 75vh;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+#transaction-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+#transaction-table th,
+#transaction-table td {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+#transaction-table th {
+    position: sticky;
+    top: 0;
+    background: var(--green);
+    color: white;
+    z-index: 1;
+}
+
+#transaction-table tbody tr:nth-child(even) {
+    background: var(--background);
+}
+
+#transaction-table tbody tr:hover {
+    background: #e8f1e8;
+}
+
+.transaction-credit {
+    color: #287a48;
+    font-weight: 600;
+}
+
+.transaction-debit {
+    color: #b54b4b;
+    font-weight: 600;
+}
+
+@media (max-width: 900px) {
+    main.transactions-open {
+        grid-template-columns: 1fr;
+    }
 }
